@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   42
 // Annotated:        42/42
 // Exempt:           14
@@ -22,8 +22,8 @@ using System.Text;
 namespace Broiler.Unicode.Algorithms;
 
 /// <summary>The languages whose case mappings <c>SpecialCasing.txt</c> tailors, as <see cref="UnicodeCaseMapping"/> applies them.</summary>
-// Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=8F0877
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=8F0877
+// Hairs-Human:        PENDING
 public enum CaseLanguage
 {
     /// <summary>No language: the Default Case Conversion, with Final_Sigma.</summary>
@@ -67,29 +67,29 @@ public enum CaseLanguage
 /// is <see cref="UnicodeStatus.LimitExceeded"/>, checked as the result grows (row C12).
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=1; Fingerprint=C91117
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=1; Fingerprint=C91117
+// Hairs-Human:        PENDING
 public sealed class UnicodeCaseMapping
 {
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=A44FF1
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=A44FF1
+    // Hairs-Human:        PENDING
     private const int CapitalSigma = 0x03A3;
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=22CC20
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=22CC20
+    // Hairs-Human:        PENDING
     private const int SmallSigma = 0x03C3;
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=6DC9FA
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=6DC9FA
+    // Hairs-Human:        PENDING
     private const int FinalSigma = 0x03C2;
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=7FDE59
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=7FDE59
+    // Hairs-Human:        PENDING
     private const int CombiningDotAbove = 0x0307;
 
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=79C10D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=79C10D
+    // Hairs-Human:        PENDING
     private const int StackLimit = 256;
 
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=508689
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=508689
+    // Hairs-Human:        PENDING
     private const int Longer = -1;
 
     private readonly IUnicodeTables tables;
@@ -116,8 +116,8 @@ public sealed class UnicodeCaseMapping
     /// points are mapped without a search; a convention 10 value derived from the provider at
     /// construction, 2 KB, which never grows.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6C3837
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6C3837
+    // Hairs-Human:        PENDING
     public UnicodeCaseMapping(IUnicodeTables tables)
     {
         this.tables = TableReader.Checked(tables);
@@ -154,20 +154,20 @@ public sealed class UnicodeCaseMapping
 
     /// <summary>Whether <paramref name="codePoint"/> is Cased (<c>DerivedCoreProperties.txt</c>).</summary>
     /// <param name="codePoint">A code point.</param>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=A9A20A
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=A9A20A
+    // Hairs-Human:        PENDING
     public bool IsCased(int codePoint) => HasFlag(codePoint, CaseTables.Cased);
 
     /// <summary>Whether <paramref name="codePoint"/> is Case_Ignorable (<c>DerivedCoreProperties.txt</c>).</summary>
     /// <param name="codePoint">A code point.</param>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=EEC7E7
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=EEC7E7
+    // Hairs-Human:        PENDING
     public bool IsCaseIgnorable(int codePoint) => HasFlag(codePoint, CaseTables.CaseIgnorable);
 
     /// <summary>Whether <paramref name="codePoint"/> is Soft_Dotted (<c>PropList.txt</c>).</summary>
     /// <param name="codePoint">A code point.</param>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5ABF71
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5ABF71
+    // Hairs-Human:        PENDING
     public bool IsSoftDotted(int codePoint) => HasFlag(codePoint, CaseTables.SoftDotted);
 
     /// <summary>
@@ -180,9 +180,9 @@ public sealed class UnicodeCaseMapping
     /// <param name="charge">The caller's meter, or null; units as this type states.</param>
     /// <param name="result">The mapped text, or null when the status is not <see cref="UnicodeStatus.Success"/>.</param>
     /// <returns><see cref="UnicodeStatus.Success"/>, or <see cref="UnicodeStatus.LimitExceeded"/> when the result is longer than <paramref name="maxLength"/>.</returns>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=1ADC04
-    // Broiler-Falsified-If: a result longer than maxLength is answered as Success
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=1ADC04
+    // Hairs-Falsified-If: a result longer than maxLength is answered as Success
+    // Hairs-Human:        PENDING
     public UnicodeStatus ToUpperCase(string text, CaseLanguage language, int maxLength, UnicodeWorkCharge? charge, out string? result) =>
         Map(text, upper: true, language, maxLength, charge, out result);
 
@@ -197,14 +197,14 @@ public sealed class UnicodeCaseMapping
     /// <param name="charge">The caller's meter, or null; units as this type states.</param>
     /// <param name="result">The mapped text, or null when the status is not <see cref="UnicodeStatus.Success"/>.</param>
     /// <returns><see cref="UnicodeStatus.Success"/>, or <see cref="UnicodeStatus.LimitExceeded"/> when the result is longer than <paramref name="maxLength"/>.</returns>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=503D46
-    // Broiler-Falsified-If: a result longer than maxLength is answered as Success
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=503D46
+    // Hairs-Falsified-If: a result longer than maxLength is answered as Success
+    // Hairs-Human:        PENDING
     public UnicodeStatus ToLowerCase(string text, CaseLanguage language, int maxLength, UnicodeWorkCharge? charge, out string? result) =>
         Map(text, upper: false, language, maxLength, charge, out result);
 
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=15F86B
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=15F86B
+    // Hairs-Human:        PENDING
     private static void Charge(UnicodeWorkCharge? charge, int units) =>
         charge?.Invoke(units <= 0 ? 1UL : (ulong)units);
 
@@ -212,8 +212,8 @@ public sealed class UnicodeCaseMapping
     /// The default mapping of each of U+0000 to U+00FF: the code point it maps to, itself when casing
     /// leaves it, or <see cref="Longer"/> when its mapping is longer than one code point.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=728DC2
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=728DC2
+    // Hairs-Human:        PENDING
     private static int[] Latin1(CaseTables lookup)
     {
         var mapped = new int[0x100];
@@ -232,8 +232,8 @@ public sealed class UnicodeCaseMapping
     /// Appends <paramref name="codePoint"/> to <paramref name="output"/> at <paramref name="written"/>,
     /// moving the output to a larger buffer, of at most <paramref name="bound"/> code units, when it is full.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=15C8B9
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=15C8B9
+    // Hairs-Human:        PENDING
     private static void AppendCodePoint(ref Span<char> output, ref int written, int codePoint, long bound)
     {
         if (codePoint <= 0xFFFF && written < output.Length)
@@ -246,8 +246,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary><see cref="AppendCodePoint"/> for a supplementary code point or a full output, kept apart so the common case inlines.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=3783DD
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=3783DD
+    // Hairs-Human:        PENDING
     private static void AppendSlowly(ref Span<char> output, ref int written, int codePoint, long bound)
     {
         if (written + 2 > output.Length)
@@ -268,8 +268,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary>How many of <paramref name="text"/>'s ASCII code units are letters casing changes in this direction.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5D013B
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5D013B
+    // Hairs-Human:        PENDING
     private static int CountLetters(ReadOnlySpan<char> text, bool upper)
     {
         var low = upper ? 'a' : 'A';
@@ -284,8 +284,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary>Whether <paramref name="codePoint"/>'s casing record carries <paramref name="flag"/>; no code point outside the code space does.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=C9E9B7
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=C9E9B7
+    // Hairs-Human:        PENDING
     private bool HasFlag(int codePoint, int flag) =>
         (uint)codePoint <= UnicodeAlgorithms.MaxCodePoint && (new CaseTables(tables, upper: false).Flags(codePoint) & flag) != 0;
 
@@ -293,15 +293,15 @@ public sealed class UnicodeCaseMapping
     /// Whether <paramref name="text"/> holds a code point one of <paramref name="language"/>'s conditional
     /// lines in this direction can change. Without one the language pass would copy the text as it is.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=1; Fingerprint=A8983B
-    // Broiler-Falsified-If: a text holding a code point a conditional line of the language changes is answered false
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=1; Fingerprint=A8983B
+    // Hairs-Falsified-If: a text holding a code point a conditional line of the language changes is answered false
+    // Hairs-Human:        PENDING
     private static bool NeedsLanguagePass(string text, bool upper, CaseLanguage language) =>
         text.AsSpan().IndexOfAny(Triggers(upper, language)) >= 0;
 
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=AF414D
-    // Broiler-Falsified-If: a result longer than maxLength is answered as Success, or a language pass is applied for the default language
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=AF414D
+    // Hairs-Falsified-If: a result longer than maxLength is answered as Success, or a language pass is applied for the default language
+    // Hairs-Human:        PENDING
     private UnicodeStatus Map(string text, bool upper, CaseLanguage language, int maxLength, UnicodeWorkCharge? charge, out string? result)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -338,9 +338,9 @@ public sealed class UnicodeCaseMapping
     /// no language pass ran. Nothing is written before the first code point casing changes, so an
     /// unchanged text costs one pass, allocates nothing and is answered as itself.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=BD60E6
-    // Broiler-Falsified-If: work is done before the meter is charged for it, or a charge differs from Broiler.VM row C13
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=BD60E6
+    // Hairs-Falsified-If: work is done before the meter is charged for it, or a charge differs from Broiler.VM row C13
+    // Hairs-Human:        PENDING
     private UnicodeStatus DefaultPass(ReadOnlySpan<char> source, string? text, bool upper, bool dottedI, int maxLength, UnicodeWorkCharge? charge, out string? result)
     {
         Charge(charge, source.Length);
@@ -417,9 +417,9 @@ public sealed class UnicodeCaseMapping
     /// as <see cref="MapFrom"/> charges it, and only the letters up to and including the one that passes
     /// the limit are charged when the result does not fit.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=34D85A
-    // Broiler-Falsified-If: a charge differs from Broiler.VM row C13, or a result longer than maxLength is answered as Success
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=2; Fingerprint=34D85A
+    // Hairs-Falsified-If: a charge differs from Broiler.VM row C13, or a result longer than maxLength is answered as Success
+    // Hairs-Human:        PENDING
     private static UnicodeStatus MapAscii(string text, int first, bool upper, int maxLength, UnicodeWorkCharge? charge, out string? result)
     {
         var exceeds = text.Length > maxLength;
@@ -452,9 +452,9 @@ public sealed class UnicodeCaseMapping
     /// after the text before it copied as it is. U+0000 to U+00FF are mapped through the values read at
     /// construction; the result is refused as soon as it is longer than <paramref name="maxLength"/>.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=690709
-    // Broiler-Falsified-If: work is done before the meter is charged for it, a charge differs from Broiler.VM row C13, or a result longer than maxLength is answered as Success
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=5; Fingerprint=690709
+    // Hairs-Falsified-If: work is done before the meter is charged for it, a charge differs from Broiler.VM row C13, or a result longer than maxLength is answered as Success
+    // Hairs-Human:        PENDING
     private UnicodeStatus MapFrom(
         ReadOnlySpan<char> source, int first, bool upper, int[] latin1, in CaseTables lookup, bool asciiRuns, bool dottedI,
         int maxLength, UnicodeWorkCharge? charge, out string? result)
@@ -600,8 +600,8 @@ public sealed class UnicodeCaseMapping
     /// reads the string as it was, and each scan stops at the first code point of combining class 0 or
     /// 230, so the passes over the string are linear in all.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6B2FEF
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6B2FEF
+    // Hairs-Human:        PENDING
     private int LanguagePass(string text, bool upper, CaseLanguage language, Span<char> output)
     {
         var classes = normalization.Classes();
@@ -686,17 +686,17 @@ public sealed class UnicodeCaseMapping
     /// The code points <paramref name="language"/>'s conditional lines read in this direction: the ones
     /// they change, and U+0307, which the Turkic lower case drops after I. Any other is copied as it is.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=1; Fingerprint=01EF6A
-    // Broiler-Falsified-If: a code point a conditional line of the language changes or drops is not among them
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=High; Resources=1; Fingerprint=01EF6A
+    // Hairs-Falsified-If: a code point a conditional line of the language changes or drops is not among them
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<char> Triggers(bool upper, CaseLanguage language) =>
         language == CaseLanguage.Turkic
             ? upper ? "i" : "I\u0130\u0307"
             : upper ? "\u0307" : "IJ\u012E\u00CC\u00CD\u0128";
 
     /// <summary>After_I: an upper-case I before <paramref name="end"/>, with no combining class 0 or 230 between.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=14375D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=14375D
+    // Hairs-Human:        PENDING
     private bool AfterCapitalI(string text, int end, in CombiningClasses classes)
     {
         for (var at = end; at > 0;)
@@ -719,8 +719,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary>After_Soft_Dotted: a Soft_Dotted code point before <paramref name="end"/>, with no combining class 0 or 230 between.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=4D5B93
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=4D5B93
+    // Hairs-Human:        PENDING
     private bool AfterSoftDotted(string text, int end, in CombiningClasses classes)
     {
         for (var at = end; at > 0;)
@@ -743,8 +743,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary>Before_Dot: U+0307 from <paramref name="start"/> on, with only combining classes other than 0 and 230 between.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=0B6DA3
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=0B6DA3
+    // Hairs-Human:        PENDING
     private bool BeforeDot(string text, int start, in CombiningClasses classes)
     {
         for (var at = start; at < text.Length;)
@@ -767,8 +767,8 @@ public sealed class UnicodeCaseMapping
     }
 
     /// <summary>More_Above: a combining class 230 from <paramref name="start"/> on, with no combining class 0 between.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=243788
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=243788
+    // Hairs-Human:        PENDING
     private bool MoreAbove(string text, int start, in CombiningClasses classes)
     {
         for (var at = start; at < text.Length;)
@@ -795,8 +795,8 @@ public sealed class UnicodeCaseMapping
     /// Final_Sigma (Unicode Standard section 3.13, table 3-17), and how many code units the test read.
     /// A code point both Cased and Case_Ignorable is skipped, as the definition's sequences read it.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5F6704
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5F6704
+    // Hairs-Human:        PENDING
     private bool IsFinalSigma(ReadOnlySpan<char> text, int at, int width, out int scanned)
     {
         var lookup = new CaseTables(tables, upper: false);
@@ -848,24 +848,24 @@ public sealed class UnicodeCaseMapping
     /// The casing tables one call reads, fetched once: each code point is one trie lookup to its record,
     /// which holds its flags and both of its mappings.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=1; Fingerprint=5C1A90
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=1; Fingerprint=5C1A90
+    // Hairs-Human:        PENDING
     private readonly ref struct CaseTables
     {
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=BC67F4
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=BC67F4
+        // Hairs-Human:        PENDING
         internal const int RecordSize = 9;
 
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=D51C0D
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=D51C0D
+        // Hairs-Human:        PENDING
         internal const int Cased = 1;
 
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=EE7A55
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=EE7A55
+        // Hairs-Human:        PENDING
         internal const int CaseIgnorable = 2;
 
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=DAA084
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Low; Resources=0; Fingerprint=DAA084
+        // Hairs-Human:        PENDING
         internal const int SoftDotted = 4;
 
         private readonly ReadOnlySpan<ushort> trie;
@@ -878,8 +878,8 @@ public sealed class UnicodeCaseMapping
 
         private readonly int column;
 
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=E12792
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=E12792
+        // Hairs-Human:        PENDING
         internal CaseTables(IUnicodeTables tables, bool upper)
         {
             this.tables = tables;
@@ -889,8 +889,8 @@ public sealed class UnicodeCaseMapping
             column = upper ? 1 : 5;
         }
 
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6274A2
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=6274A2
+        // Hairs-Human:        PENDING
         internal int Flags(int codePoint) => records[TableReader.Trie(trie, codePoint) * RecordSize];
 
         /// <summary>
@@ -898,8 +898,8 @@ public sealed class UnicodeCaseMapping
         /// it, and the code point it maps to when the length is 1 or the mapping's pool offset otherwise.
         /// A mapping to one code point near it is one trie read.
         /// </summary>
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=97F0C1
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=97F0C1
+        // Hairs-Human:        PENDING
         internal int Mapping(int codePoint, out int value)
         {
             var delta = TableReader.Trie(deltas, codePoint);
@@ -917,13 +917,13 @@ public sealed class UnicodeCaseMapping
         }
 
         /// <summary>The code points of a mapping longer than one, by its pool offset and length.</summary>
-        // Broiler-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=C5681A
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=C5681A
+        // Hairs-Human:        PENDING
         internal CodePoints Pooled(int offset, int length) => new(tables.Table(UnicodeTable.MappingPool).Slice(offset * 3, length * 3));
 
         /// <summary>The full mapping of <paramref name="codePoint"/> in this direction, when casing changes it.</summary>
-        // Broiler-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5E6B39
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=ECMA-262 22.1.3.29 and Unicode 3.13 via Broiler.VM JsRealm.String and JsUnicodeCasing; IP=Low; Security=Medium; Resources=1; Fingerprint=5E6B39
+        // Hairs-Human:        PENDING
         internal bool TryGetMapping(int codePoint, out CodePoints mapping)
         {
             var length = Mapping(codePoint, out var value);

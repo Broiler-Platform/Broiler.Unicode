@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   2
 // Annotated:        2/2
 // Exempt:           0
@@ -32,8 +32,8 @@ namespace Broiler.Unicode.Generation;
 /// columns wide, LF line endings, and nothing recording a time, a machine or a path. A test that
 /// regenerates the tables compares this text with the committed file byte for byte.
 /// </remarks>
-// Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=4F4431
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=4F4431
+// Hairs-Human:        PENDING
 public static class UnicodeTableSource
 {
     /// <summary>The C# text of a static class holding <paramref name="tables"/>.</summary>
@@ -41,8 +41,8 @@ public static class UnicodeTableSource
     /// <param name="namespaceName">The class's namespace.</param>
     /// <param name="className">The class's name.</param>
     /// <param name="header">Comment lines written after the usings, each without its <c>//</c>.</param>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=BA4F93
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=BA4F93
+    // Hairs-Human:        PENDING
     public static string Write(
         IReadOnlyList<KeyValuePair<UnicodeTable, byte[]>> tables, string namespaceName, string className, IReadOnlyList<string> header)
     {

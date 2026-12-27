@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   26
 // Annotated:        26/26
 // Exempt:           4
@@ -46,13 +46,13 @@ namespace Broiler.Unicode.Generation;
 /// property it reads from two places.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=CB3100
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=CB3100
+// Hairs-Human:        PENDING
 public static class UnicodeTableGenerator
 {
     /// <summary>The first sequence byte that opens a two-byte dictionary index.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=0; Fingerprint=1872B9
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=0; Fingerprint=1872B9
+    // Hairs-Human:        PENDING
     private const int ShortLimit = 0xF0;
 
     /// <summary>
@@ -63,9 +63,9 @@ public static class UnicodeTableGenerator
     /// <param name="archive">Each pinned file's bytes, by the name the pin writes it under.</param>
     /// <returns>Each table's bytes, in <see cref="UnicodeTable"/> order.</returns>
     /// <exception cref="InvalidDataException">The archive is not the pinned one, or a cross-check fails.</exception>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=High; Resources=5; Fingerprint=FC1FBE
-    // Broiler-Falsified-If: a table is written from a file the pin does not name or that failed verification
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=High; Resources=5; Fingerprint=FC1FBE
+    // Hairs-Falsified-If: a table is written from a file the pin does not name or that failed verification
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<KeyValuePair<UnicodeTable, byte[]>> Generate(UnicodePin pin, IReadOnlyDictionary<string, byte[]> archive)
     {
         ArgumentNullException.ThrowIfNull(pin);
@@ -85,8 +85,8 @@ public static class UnicodeTableGenerator
         return tables.ToList();
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=88B363
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=88B363
+    // Hairs-Human:        PENDING
     private static void Properties(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var sets = new List<List<UnicodeRange>>();
@@ -155,8 +155,8 @@ public static class UnicodeTableGenerator
     /// and its sequences, spelt through a dictionary of code points, most frequent first, so that almost
     /// every code point of a sequence is one byte.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=8B244B
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=8B244B
+    // Hairs-Human:        PENDING
     private static void StringProperties(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var ranges = new ByteWriter();
@@ -235,8 +235,8 @@ public static class UnicodeTableGenerator
     }
 
     /// <summary>The set id of a binary property by canonical name; a name the table lacks is a stop.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=124551
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=124551
+    // Hairs-Human:        PENDING
     private static int BinarySet(UnicodeDatabase database, int binaryBase, string name)
     {
         var index = database.BinaryProperties.FindIndex(value => value.ShortName == name);
@@ -248,8 +248,8 @@ public static class UnicodeTableGenerator
     /// The non-<c>u</c> Canonicalize of every code unit it moves: the full upper-case mapping, kept only
     /// where it is one code unit and does not move a code unit outside ASCII into it.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=12490E
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=12490E
+    // Hairs-Human:        PENDING
     private static SortedDictionary<int, int> NonUnicodeCanonical(UnicodeDatabase database)
     {
         var canonical = new SortedDictionary<int, int>();
@@ -278,8 +278,8 @@ public static class UnicodeTableGenerator
         return canonical;
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=7B525D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=7B525D
+    // Hairs-Human:        PENDING
     private static void CaseFolding(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var folds = database.SimpleFolding.ToArray();
@@ -323,8 +323,8 @@ public static class UnicodeTableGenerator
         tables[UnicodeTable.UpperOrbitIndex] = upperOrbit.ToArray();
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=7EC96B
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=7EC96B
+    // Hairs-Human:        PENDING
     private static void Normalization(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var combining = new ByteWriter();
@@ -505,8 +505,8 @@ public static class UnicodeTableGenerator
     /// two-byte block number per 64 code points, then each distinct block of 64 two-byte values, in the
     /// order the code points first reach it.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=4; Fingerprint=BFDF15
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=4; Fingerprint=BFDF15
+    // Hairs-Human:        PENDING
     private static byte[] Trie(int[] values)
     {
         if (values.Length != 0x110000)
@@ -539,8 +539,8 @@ public static class UnicodeTableGenerator
         return [.. index.ToArray(), .. data.ToArray()];
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=14FE97
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=14FE97
+    // Hairs-Human:        PENDING
     private static void Casing(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var pool = new ByteWriter();
@@ -641,8 +641,8 @@ public static class UnicodeTableGenerator
     }
 
     /// <summary>The ECMAScript lexical classes' trie: ID_Start, ID_Continue and Space_Separator, as bits.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=4; Fingerprint=8BA29D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=4; Fingerprint=8BA29D
+    // Hairs-Human:        PENDING
     private static void Lexical(UnicodeDatabase database, SortedDictionary<UnicodeTable, byte[]> tables)
     {
         var values = new int[0x110000];
@@ -655,8 +655,8 @@ public static class UnicodeTableGenerator
     }
 
     /// <summary>Sets <paramref name="flag"/> in every value <paramref name="ranges"/> covers.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=16A213
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=16A213
+    // Hairs-Human:        PENDING
     private static void Mark(int[] values, IEnumerable<UnicodeRange> ranges, int flag)
     {
         foreach (var range in ranges)
@@ -673,8 +673,8 @@ public static class UnicodeTableGenerator
     /// code point the file does not list has. The orders are <c>Broiler.Unicode.Segmentation</c>'s
     /// enumerations', and Broiler.VM's <c>SegmentBreakValues</c>.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=0DB322
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=0DB322
+    // Hairs-Human:        PENDING
     private static (string Name, string[] Values)[] SegmentBreakValues() =>
     [
         ("gcb", ["Other", "CR", "LF", "Control", "Extend", "ZWJ", "Regional_Indicator", "Prepend", "SpacingMark", "L", "V", "T", "LV", "LVT"]),
@@ -691,8 +691,8 @@ public static class UnicodeTableGenerator
     /// combination as six value codes, a four-byte little-endian run count, and each run as its first code
     /// point (three bytes, little-endian) and the index of its combination.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=667DF8
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=667DF8
+    // Hairs-Human:        PENDING
     private static byte[] SegmentBreaks(IReadOnlyDictionary<string, byte[]> ucd)
     {
         var properties = new byte[6][];
@@ -805,8 +805,8 @@ public static class UnicodeTableGenerator
     }
 
     /// <summary>A name table in ordinal order: a length byte, the ASCII name and a two-byte value, plus two-byte offsets.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=7E3046
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=2; Fingerprint=7E3046
+    // Hairs-Human:        PENDING
     private static (ByteWriter Names, ByteWriter Index) NameTable(IEnumerable<(string Name, int Value)> entries)
     {
         var names = new ByteWriter();
@@ -846,20 +846,20 @@ public static class UnicodeTableGenerator
     /// Fixed-size records, each distinct one written once and numbered in the order first met; record 0
     /// is all zero, the default every code point without data shares.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=2; Fingerprint=8C66A7
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=2; Fingerprint=8C66A7
+    // Hairs-Human:        PENDING
     private sealed class Records
     {
         private readonly int size;
 
-        // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=1; Fingerprint=D50485
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=1; Fingerprint=D50485
+        // Hairs-Human:        PENDING
         private readonly Dictionary<string, int> numbers = new(StringComparer.Ordinal);
 
         private readonly List<byte> bytes = [];
 
-        // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=A7673A
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=A7673A
+        // Hairs-Human:        PENDING
         internal Records(int size)
         {
             this.size = size;
@@ -867,8 +867,8 @@ public static class UnicodeTableGenerator
         }
 
         /// <summary>The number of <paramref name="record"/>, written when it is new.</summary>
-        // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=C92BF3
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=2; Fingerprint=C92BF3
+        // Hairs-Human:        PENDING
         internal int Number(byte[] record)
         {
             if (record.Length != size)
@@ -894,22 +894,22 @@ public static class UnicodeTableGenerator
             return number;
         }
 
-        // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=1; Fingerprint=3D2A26
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=1; Fingerprint=3D2A26
+        // Hairs-Human:        PENDING
         internal byte[] ToArray() => [.. bytes];
     }
 
     /// <summary>Little-endian bytes, bounds-checked as they are written.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=792CCE
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Low; Resources=1; Fingerprint=792CCE
+    // Hairs-Human:        PENDING
     private sealed class ByteWriter
     {
         private readonly List<byte> bytes = [];
 
         internal int Count => bytes.Count;
 
-        // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=F2E6F9
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=F2E6F9
+        // Hairs-Human:        PENDING
         internal ByteWriter Byte(int value)
         {
             if (value is < 0 or > 0xFF)
@@ -921,8 +921,8 @@ public static class UnicodeTableGenerator
             return this;
         }
 
-        // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=27E9D9
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=27E9D9
+        // Hairs-Human:        PENDING
         internal ByteWriter UInt16(int value)
         {
             if (value is < 0 or > 0xFFFF)
@@ -935,8 +935,8 @@ public static class UnicodeTableGenerator
             return this;
         }
 
-        // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=0AF069
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=0AF069
+        // Hairs-Human:        PENDING
         internal ByteWriter Int24(int value)
         {
             if (value is < 0 or > 0xFFFFFF)
@@ -950,8 +950,8 @@ public static class UnicodeTableGenerator
             return this;
         }
 
-        // Broiler-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=60CCA2
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=JSD-0074 SJL-D-6 (c) tables via Broiler.VM UnicodeTableGenerator; IP=Low; Security=Medium; Resources=4; Fingerprint=60CCA2
+        // Hairs-Human:        PENDING
         internal byte[] ToArray() => bytes.ToArray();
     }
 }

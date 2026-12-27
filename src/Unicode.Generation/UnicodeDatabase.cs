@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   47
 // Annotated:        47/47
 // Exempt:           17
@@ -31,26 +31,26 @@ namespace Broiler.Unicode.Generation;
 // language-sensitive casing it now serves are read here too (UnicodeTableGenerator).
 
 /// <summary>An inclusive range of code points.</summary>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=635743
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=635743
+// Hairs-Human:        PENDING
 internal readonly record struct UnicodeRange(int First, int Last);
 
 /// <summary>Reading the UCD's semicolon-separated files.</summary>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=A3FDC9
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=A3FDC9
+// Hairs-Human:        PENDING
 internal static class UnicodeDataFile
 {
     /// <summary>The highest code point.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=79D97A
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=79D97A
+    // Hairs-Human:        PENDING
     internal const int MaxCodePoint = 0x10FFFF;
 
     /// <summary>
     /// Every data line of a UCD file as trimmed fields, with the <c>#</c> comment removed and
     /// blank lines skipped.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=FD0D7D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=FD0D7D
+    // Hairs-Human:        PENDING
     internal static IEnumerable<string[]> Records(string text)
     {
         foreach (var raw in text.Split('\n'))
@@ -66,8 +66,8 @@ internal static class UnicodeDataFile
     }
 
     /// <summary>The comment of a data line, or the empty string.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=E5685A
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=E5685A
+    // Hairs-Human:        PENDING
     internal static IEnumerable<(string[] Fields, string Comment)> RecordsWithComments(string text)
     {
         foreach (var raw in text.Split('\n'))
@@ -85,8 +85,8 @@ internal static class UnicodeDataFile
     }
 
     /// <summary><c>0041</c> or <c>0041..005A</c>.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=57D8AF
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=57D8AF
+    // Hairs-Human:        PENDING
     internal static UnicodeRange Range(string field)
     {
         var dots = field.IndexOf("..", StringComparison.Ordinal);
@@ -96,8 +96,8 @@ internal static class UnicodeDataFile
             : new UnicodeRange(Hex(field[..dots]), Hex(field[(dots + 2)..]));
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=4C62DE
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=4C62DE
+    // Hairs-Human:        PENDING
     internal static int Hex(string text)
     {
         var value = int.Parse(text, NumberStyles.AllowHexSpecifier, NumberFormatInfo.InvariantInfo);
@@ -111,8 +111,8 @@ internal static class UnicodeDataFile
     }
 
     /// <summary>Sorted, merged: ascending, disjoint and never adjacent.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=2125F4
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=2125F4
+    // Hairs-Human:        PENDING
     internal static List<UnicodeRange> Normalize(IEnumerable<UnicodeRange> ranges)
     {
         var merged = new List<UnicodeRange>();
@@ -133,8 +133,8 @@ internal static class UnicodeDataFile
     }
 
     /// <summary>Every code point not in the (normalized) ranges.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C6CC1E
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C6CC1E
+    // Hairs-Human:        PENDING
     internal static List<UnicodeRange> Complement(IReadOnlyList<UnicodeRange> ranges)
     {
         var complement = new List<UnicodeRange>();
@@ -159,8 +159,8 @@ internal static class UnicodeDataFile
     }
 
     /// <summary>The maximal runs of one value in a per-code-point array, for each value.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A0B2A6
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A0B2A6
+    // Hairs-Human:        PENDING
     internal static Dictionary<int, List<UnicodeRange>> Runs(IReadOnlyList<int> valueOf)
     {
         var runs = new Dictionary<int, List<UnicodeRange>>();
@@ -187,8 +187,8 @@ internal static class UnicodeDataFile
 }
 
 /// <summary>A property value: the set it resolves to, and every name the UCD gives it.</summary>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=36FBD4
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=36FBD4
+// Hairs-Human:        PENDING
 internal sealed record UnicodeValue(string ShortName, string LongName, IReadOnlyList<string> Names, List<UnicodeRange> Ranges);
 
 /// <summary>
@@ -202,41 +202,41 @@ internal sealed record UnicodeValue(string ShortName, string LongName, IReadOnly
 /// checks of <c>DerivedNormalizationProps.txt</c> against the decompositions this computes. A parser
 /// that dropped a line would pass neither.
 /// </remarks>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=DFF330
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=DFF330
+// Hairs-Human:        PENDING
 internal sealed class UnicodeDatabase
 {
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=EF39E2
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=EF39E2
+    // Hairs-Human:        PENDING
     internal const int HangulSBase = 0xAC00;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=EBB1C6
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=EBB1C6
+    // Hairs-Human:        PENDING
     internal const int HangulLBase = 0x1100;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=5BE10C
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=5BE10C
+    // Hairs-Human:        PENDING
     internal const int HangulVBase = 0x1161;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=8D8D7F
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=8D8D7F
+    // Hairs-Human:        PENDING
     internal const int HangulTBase = 0x11A7;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=4EB942
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=4EB942
+    // Hairs-Human:        PENDING
     internal const int HangulVCount = 21;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C33BAF
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C33BAF
+    // Hairs-Human:        PENDING
     internal const int HangulTCount = 28;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=652812
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=652812
+    // Hairs-Human:        PENDING
     internal const int HangulNCount = HangulVCount * HangulTCount;
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=866976
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=866976
+    // Hairs-Human:        PENDING
     internal const int HangulSCount = 19 * HangulNCount;
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=35425A
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=35425A
+    // Hairs-Human:        PENDING
     private const string Ucd = "ucd-17.0.0/";
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=6C6262
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=6C6262
+    // Hairs-Human:        PENDING
     private const string Emoji = "emoji-17.0.0/";
 
     /// <summary>General_Category values (the 30) and groups (the 8), in set-id order.</summary>
@@ -303,8 +303,8 @@ internal sealed class UnicodeDatabase
     internal SortedDictionary<int, int[]> FullLowercase { get; } = [];
 
     /// <summary>Parses and cross-checks the verified archive.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=4E070F
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=4E070F
+    // Hairs-Human:        PENDING
     internal static UnicodeDatabase Read(UnicodePin pin, IReadOnlyDictionary<string, byte[]> archive)
     {
         var database = new UnicodeDatabase();
@@ -349,8 +349,8 @@ internal sealed class UnicodeDatabase
     /// single code points is admitted only for <c>Basic_Emoji</c>, and a sequence is two or more code
     /// points listed once.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=6CF2BB
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=6CF2BB
+    // Hairs-Human:        PENDING
     private void ReadStringProperties(IReadOnlyList<UnicodeSpecName> table, string sequences, string zwj)
     {
         const string Union = "RGI_Emoji";
@@ -435,16 +435,16 @@ internal sealed class UnicodeDatabase
     }
 
     /// <summary>Code point sequences ordered code point by code point, a prefix first.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=56C266
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=56C266
+    // Hairs-Human:        PENDING
     private sealed class SequenceOrder : IComparer<int[]>
     {
-        // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C8074E
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C8074E
+        // Hairs-Human:        PENDING
         internal static readonly SequenceOrder Instance = new();
 
-        // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=0B4FD4
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=0B4FD4
+        // Hairs-Human:        PENDING
         public int Compare(int[]? left, int[]? right)
         {
             for (var at = 0; at < Math.Min(left!.Length, right!.Length); at++)
@@ -459,8 +459,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C50883
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C50883
+    // Hairs-Human:        PENDING
     private void ReadGeneralCategories(string valueAliases, string derived, string unicodeData)
     {
         var values = new List<(string[] Fields, string Comment)>();
@@ -551,8 +551,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=1CFA5D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=1CFA5D
+    // Hairs-Human:        PENDING
     private void ReadNonBinaryNames(IReadOnlyList<UnicodeSpecName> nonBinary)
     {
         string[] canonical = ["General_Category", "Script", "Script_Extensions"];
@@ -575,8 +575,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=F1EEDB
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=F1EEDB
+    // Hairs-Human:        PENDING
     private void ReadBinaryProperties(IReadOnlyList<UnicodeSpecName> binary, IReadOnlyDictionary<string, byte[]> archive)
     {
         string[] sources =
@@ -651,8 +651,8 @@ internal sealed class UnicodeDatabase
     /// <c>Mc</c>, <c>Nd</c>, <c>Pc</c> and <c>Other_ID_Continue</c> under the same subtraction. A
     /// misread line in any of the three files would make the two computations part.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=69F699
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=69F699
+    // Hairs-Human:        PENDING
     private void CheckIdentifierProperties(Dictionary<string, (string File, List<UnicodeRange> Ranges)> stated)
     {
         var category = GeneralCategories.Take(GeneralCategoryValueCount).ToDictionary(static value => value.ShortName, static value => value.Ranges, StringComparer.Ordinal);
@@ -696,8 +696,8 @@ internal sealed class UnicodeDatabase
     /// and holds it to <c>Changes_When_Uppercased</c>: every code point with a simple upper case
     /// other than itself must be one that upper-casing changes.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=3E5D16
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=3E5D16
+    // Hairs-Human:        PENDING
     private void ReadSimpleUppercase(string unicodeData)
     {
         foreach (var (first, last, fields) in UnicodeDataEntries(unicodeData))
@@ -740,8 +740,8 @@ internal sealed class UnicodeDatabase
     /// only <c>Final_Sigma</c> is read among them, and only to check that it is the one line the
     /// run-time rule for GREEK CAPITAL LETTER SIGMA stands for.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=26AD4D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=26AD4D
+    // Hairs-Human:        PENDING
     private void ReadFullCaseMappings(string unicodeData, string specialCasing)
     {
         foreach (var (first, last, fields) in UnicodeDataEntries(unicodeData))
@@ -834,8 +834,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A47B14
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A47B14
+    // Hairs-Human:        PENDING
     private void ReadScripts(string valueAliases, string scripts, string extensions)
     {
         var values = UnicodeDataFile.Records(valueAliases)
@@ -925,8 +925,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C6A95D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=C6A95D
+    // Hairs-Human:        PENDING
     private void ReadNormalization(string unicodeData, string derived)
     {
         var canonical = new Dictionary<int, int[]>();
@@ -1046,8 +1046,8 @@ internal sealed class UnicodeDatabase
         }
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A89D82
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=A89D82
+    // Hairs-Human:        PENDING
     private void ReadCaseFolding(string text)
     {
         foreach (var fields in UnicodeDataFile.Records(text))
@@ -1073,8 +1073,8 @@ internal sealed class UnicodeDatabase
     }
 
     /// <summary>The full Hangul syllable decomposition, LV or LVT.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=3F88E4
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=3F88E4
+    // Hairs-Human:        PENDING
     internal static int[] Hangul(int syllable)
     {
         var index = syllable - HangulSBase;
@@ -1089,8 +1089,8 @@ internal sealed class UnicodeDatabase
     /// <c>UnicodeData.txt</c>'s records, with each <c>&lt;..., First&gt;</c>/<c>&lt;..., Last&gt;</c>
     /// pair joined into one range.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=14E42D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=14E42D
+    // Hairs-Human:        PENDING
     internal static IEnumerable<(int First, int Last, string[] Fields)> UnicodeDataEntries(string text)
     {
         string[]? opened = null;
@@ -1133,26 +1133,26 @@ internal sealed class UnicodeDatabase
 }
 
 /// <summary>One row of an ECMAScript property table: a name the language admits and its canonical name.</summary>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=C02C36
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=C02C36
+// Hairs-Human:        PENDING
 internal sealed record UnicodeSpecName(string Name, string Canonical);
 
 /// <summary>
 /// The three ECMAScript property tables, read out of the archived HTML, and the cross-check
 /// against <c>PropertyAliases.txt</c> that JSD-0031 section 5 asks for.
 /// </summary>
-// Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=B604BD
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=1; Fingerprint=B604BD
+// Hairs-Human:        PENDING
 internal static class UnicodeSpecTables
 {
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=28AAAC
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=28AAAC
+    // Hairs-Human:        PENDING
     internal const string NonBinary = "table-nonbinary-unicode-properties.html";
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C5F2D9
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=C5F2D9
+    // Hairs-Human:        PENDING
     internal const string Binary = "table-binary-unicode-properties.html";
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=0A9EB6
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Low; Resources=0; Fingerprint=0A9EB6
+    // Hairs-Human:        PENDING
     internal const string Strings = "table-binary-unicode-properties-of-strings.html";
 
     /// <summary>
@@ -1160,8 +1160,8 @@ internal static class UnicodeSpecTables
     /// links each of them to UTS #18's General_Category section and <c>PropertyAliases.txt</c>
     /// lists none of them, so they are the one place the cross-check has nothing to compare.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=6C5ADB
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=6C5ADB
+    // Hairs-Human:        PENDING
     internal static bool IsUts18Name(string name) => name is "ASCII" or "Any" or "Assigned";
 
     /// <summary>
@@ -1171,8 +1171,8 @@ internal static class UnicodeSpecTables
     /// to the next <c>&lt;/tr&gt;</c>, and a cell from the end of a <c>&lt;td</c> tag to the next
     /// <c>&lt;/td&gt;</c>.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=05AED0
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=05AED0
+    // Hairs-Human:        PENDING
     internal static IReadOnlyList<UnicodeSpecName> Rows(string html)
     {
         var rows = new List<UnicodeSpecName>();
@@ -1294,8 +1294,8 @@ internal static class UnicodeSpecTables
     /// them to the two emoji sequence files (phase F2).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=E35DB1
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=4; Fingerprint=E35DB1
+    // Hairs-Human:        PENDING
     internal static IEnumerable<string> Disagreements(
         IReadOnlyList<UnicodeSpecName> nonBinary,
         IReadOnlyList<UnicodeSpecName> binary,
@@ -1343,8 +1343,8 @@ internal static class UnicodeSpecTables
     }
 
     /// <summary><c>PropertyAliases.txt</c>: each long name, with every name the file gives that property.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=F67EE3
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UCD 17.0.0 via Broiler.VM UnicodeDatabase; IP=Low; Security=Medium; Resources=2; Fingerprint=F67EE3
+    // Hairs-Human:        PENDING
     internal static IReadOnlyDictionary<string, HashSet<string>> PropertyAliases(string text)
     {
         var byLongName = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
