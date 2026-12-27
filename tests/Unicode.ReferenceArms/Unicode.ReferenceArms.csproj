@@ -18,6 +18,8 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <RootNamespace>Broiler.Unicode.ReferenceArms</RootNamespace>
+    <!-- CS0618: arm J is Broiler.JS as it was, which called the lookups that are obsolete since 2026-12-27. -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
     <AssemblyName>Unicode.ReferenceArms</AssemblyName>
     <!-- The rule's configuration: JIT only, never Native AOT, never trimmed. -->
     <PublishAot>false</PublishAot>

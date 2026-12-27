@@ -16,8 +16,8 @@ namespace Broiler.Unicode.Properties;
 /// admits exactly the names and aliases the specification's tables admit and answers immutable sets.
 /// </para>
 /// <para>
-/// These lookups stay for their existing consumers until they move, as the shared JavaScript libraries
-/// programme's milestone SJL-7 decided (Broiler.Unicode's roadmap, item U1). Their data is Unicode 17.0.0,
+/// These lookups are obsolete since 2026-12-27: neither engine nor <c>Broiler.Regex</c> uses them any more. They stay for
+/// other consumers and are not removed yet (Broiler.Unicode's roadmap, item U1). Their data is Unicode 17.0.0,
 /// <see cref="UnicodeVersion"/>.
 /// </para>
 /// </remarks>
@@ -29,6 +29,10 @@ public static class UnicodeProperties
     private static readonly Dictionary<string, (int Lo, int Hi)[]> GeneralCategoryCache = new(StringComparer.Ordinal);
     private static readonly object Gate = new();
 
+    // The four lookups are obsolete since 2026-12-27, by the owner's decision: no engine uses them any more.
+    private const string LooseLookup =
+        "Matches names loosely, which ECMA-262 forbids. Use UnicodeProperties.TryResolve of Broiler.Unicode.Algorithms.";
+
     /// <summary>The Unicode version of the range tables these lookups read.</summary>
     public const string UnicodeVersion = "17.0.0";
 
@@ -39,6 +43,7 @@ public static class UnicodeProperties
     /// spaces and <c>-</c>), so both canonical names (e.g. <c>Alphabetic</c>) and the
     /// ECMAScript aliases (e.g. <c>Alpha</c>) resolve to the same set.
     /// </summary>
+    [Obsolete(LooseLookup)]
     public static (int Lo, int Hi)[]? GetBinaryProperty(string name)
     {
         if (string.IsNullOrEmpty(name))
@@ -52,6 +57,7 @@ public static class UnicodeProperties
     /// loosely, accepting the short script code or the long name), or <c>null</c> when
     /// the name is not a known script.
     /// </summary>
+    [Obsolete(LooseLookup)]
     public static (int Lo, int Hi)[]? GetScript(string name)
         => Lookup(name, ScriptCache, ScriptData.Ranges);
 
@@ -60,6 +66,7 @@ public static class UnicodeProperties
     /// value (a code point matches when the script is in its script-extension set), or
     /// <c>null</c> when the name is not a known script.
     /// </summary>
+    [Obsolete(LooseLookup)]
     public static (int Lo, int Hi)[]? GetScriptExtensions(string name)
         => Lookup(name, ScriptExtensionsCache, ScriptExtensionsData.Ranges);
 
@@ -69,6 +76,7 @@ public static class UnicodeProperties
     /// name/alias (<c>Uppercase_Letter</c>, <c>digit</c>) — or <c>null</c> when the name
     /// is not a known category.
     /// </summary>
+    [Obsolete(LooseLookup)]
     public static (int Lo, int Hi)[]? GetGeneralCategory(string name)
         => Lookup(name, GeneralCategoryCache, GeneralCategoryData.Ranges);
 

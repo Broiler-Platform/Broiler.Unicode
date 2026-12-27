@@ -134,7 +134,7 @@ Broiler.VM's to measure at SJL-7.4, under its rules, with this record's figure a
 
 | # | State | Where it is shown |
 |---|---|---|
-| U1 | **Met.** `UnicodeProperties.TryResolve` is the exact lookup. The loose lookups of `Broiler.Unicode.Properties` stay for their consumers and carry the warning. | Tests A5 and C1 |
+| U1 | **Met.** `UnicodeProperties.TryResolve` is the exact lookup. The loose lookups of `Broiler.Unicode.Properties` stay for their consumers and carry the warning. *(2026-12-27: no engine uses them any more, and they are marked obsolete.)* | Tests A5 and C1 |
 | U2 | **Met.** The new lookups answer `CodePointSet`, a view over constant data. The old package's four lookups return a copy on every call: an observable change, in the [changelog](../CHANGELOG.md). | Tests C2 and `RangeLookupTests` |
 | U3 | **Met.** `GeneralCategoryOf`, `IdStart`, `IdContinue`, `SpaceSeparator`, `WhiteSpace`, `SoftDotted` and the lexical classes, each compared range for range with the UCD files. | Test A6 |
 | U4 | **Met.** The pin is [`data/unicode/pins/unicode.pin`](../data/unicode/pins/unicode.pin), equal to Broiler.VM's by file name, length and hash. The generator reads nothing it has not verified, and every table regenerates byte for byte. | The regeneration tests; bundle part B |
