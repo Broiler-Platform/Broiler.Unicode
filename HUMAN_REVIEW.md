@@ -101,7 +101,7 @@ four packages added since: `Broiler.Unicode.Algorithms`, `Broiler.Unicode.Segmen
 `Broiler.Unicode.Tables` and `Broiler.Unicode.Generation`. **No human has reviewed them, and the revision
 reviewed for them is none.**
 
-Their per-unit record is [`src/HUMAN_REVIEW.md`](src/HUMAN_REVIEW.md). Broiler.Code's assurance tool
+Their per-unit record is [`src/HUMAN_REVIEW.md`](src/HUMAN_REVIEW.md). The assurance tool, Hairs.Cli,
 generates it from the annotation on every relevant declaration, and binds each decision to that
 declaration's fingerprint rather than to a commit. It reads PENDING for every unit until a reviewer records a
 decision there. CI's assurance job fails when it drifts from the code.

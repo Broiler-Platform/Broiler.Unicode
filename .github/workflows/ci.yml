@@ -139,27 +139,22 @@ jobs:
             probe-jit.txt
           if-no-files-found: warn
 
-  # Convention 18 (rule SL8): every governed unit under src/ carries its Broiler Code Assurance
+  # Convention 18 (rule SL8): every governed unit under src/ carries its Hairs assurance
   # annotation and the generated artefacts in src/ are current.
   assurance:
     name: Assurance check (SL8)
     runs-on: ubuntu-24.04
     steps:
-      # The assurance tool lives in Broiler.Code. The two are checked out side by side, the layout
-      # src/assurance.config.json's regenerateCommand names.
-      - name: Check out Broiler.Unicode
+      # The assurance tool is Hairs.Cli, pinned in .config/dotnet-tools.json and restored from nuget.org,
+      # the command src/hairs.config.json's regenerateCommand names. (Changed 2026-12-27: it was
+      # Broiler.Code's Broiler.Code.Review.Cli, which that repository no longer has.)
+      - name: Check out
         uses: actions/checkout@v7
-        with:
-          path: Broiler.Unicode
-      - name: Check out Broiler.Code
-        uses: actions/checkout@v7
-        with:
-          repository: Broiler-Platform/Broiler.Code
-          path: Broiler.Code
-          token: ${{ secrets.BROILER_CODE_TOKEN || github.token }}
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
+      - name: Restore the pinned Hairs.Cli from nuget.org
+        run: dotnet tool restore --configfile NuGet.config
       - name: Check src/ against its generated artefacts
-        run: dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assurance check --root Broiler.Unicode/src
+        run: dotnet tool run hairs -- assurance check --root src

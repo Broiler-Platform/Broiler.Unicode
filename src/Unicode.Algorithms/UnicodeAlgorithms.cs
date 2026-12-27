@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   27
 // Annotated:        27/27
 // Exempt:           2
@@ -23,8 +23,8 @@ using System.Runtime.InteropServices;
 namespace Broiler.Unicode.Algorithms;
 
 /// <summary>The data version this package's algorithms are written for.</summary>
-// Broiler-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=1; Fingerprint=4DA78C
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=1; Fingerprint=4DA78C
+// Hairs-Human:        PENDING
 public static class UnicodeAlgorithms
 {
     /// <summary>
@@ -32,13 +32,13 @@ public static class UnicodeAlgorithms
     /// shared JavaScript libraries programme pins (Broiler.VM's JSD-0074, decision SJL-D-6 (c)). An
     /// <see cref="IUnicodeTables"/> of another version is refused.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=DD1BD0
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=DD1BD0
+    // Hairs-Human:        PENDING
     public const string UnicodeVersion = "17.0.0";
 
     /// <summary>The highest code point, U+10FFFF.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=F4973F
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=F4973F
+    // Hairs-Human:        PENDING
     public const int MaxCodePoint = 0x10FFFF;
 }
 
@@ -52,13 +52,13 @@ public static class UnicodeAlgorithms
 /// the shared libraries may depend on this package and never the reverse. An engine passes the same
 /// meter to both. When the meter throws, the operation stops and leaves no shared state changed.
 /// </remarks>
-// Broiler-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=A17863
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=A17863
+// Hairs-Human:        PENDING
 public delegate void UnicodeWorkCharge(ulong units);
 
 /// <summary>How an operation that can refuse its input ended (convention 3: failure is data).</summary>
-// Broiler-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=E10009
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=JSD-0074 decision 4; IP=Low; Security=Low; Resources=0; Fingerprint=E10009
+// Hairs-Human:        PENDING
 public enum UnicodeStatus
 {
     /// <summary>The operation completed and its result is set.</summary>
@@ -72,25 +72,25 @@ public enum UnicodeStatus
 }
 
 /// <summary>Reading the tables' little-endian numbers and range lists.</summary>
-// Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Low; Resources=1; Fingerprint=F97523
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Low; Resources=1; Fingerprint=F97523
+// Hairs-Human:        PENDING
 internal static class TableReader
 {
     /// <summary>A little-endian three-byte value.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=267C61
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=267C61
+    // Hairs-Human:        PENDING
     internal static int Int24(ReadOnlySpan<byte> data, int offset) =>
         data[offset] | (data[offset + 1] << 8) | (data[offset + 2] << 16);
 
     /// <summary>A little-endian two-byte value.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=E4150E
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=E4150E
+    // Hairs-Human:        PENDING
     internal static int UInt16(ReadOnlySpan<byte> data, int offset) =>
         data[offset] | (data[offset + 1] << 8);
 
     /// <summary>Whether <paramref name="codePoint"/> lies in one of the ranges of a range list.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=B3060E
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=B3060E
+    // Hairs-Human:        PENDING
     internal static bool InRanges(ReadOnlySpan<byte> ranges, int codePoint) =>
         InRanges(ranges, 0, ranges.Length / 6, codePoint);
 
@@ -98,8 +98,8 @@ internal static class TableReader
     /// Whether <paramref name="codePoint"/> lies in one of <paramref name="count"/> ranges of a range
     /// list from range <paramref name="first"/>: a binary search, no allocation.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=6198D9
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=6198D9
+    // Hairs-Human:        PENDING
     internal static bool InRanges(ReadOnlySpan<byte> ranges, int first, int count, int codePoint)
     {
         var low = first;
@@ -131,8 +131,8 @@ internal static class TableReader
     /// over entries of a length byte, ASCII characters and a two-byte value. The comparison is ordinal,
     /// so a name containing a character outside ASCII matches nothing.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=F3BF45
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=F3BF45
+    // Hairs-Human:        PENDING
     internal static int Find(ReadOnlySpan<byte> names, ReadOnlySpan<byte> index, ReadOnlySpan<char> name)
     {
         var low = 0;
@@ -164,41 +164,41 @@ internal static class TableReader
     }
 
     /// <summary>The bytes of a trie's block index: one two-byte block number per 64 code points.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=0; Fingerprint=AE76C1
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Low; Resources=0; Fingerprint=AE76C1
+    // Hairs-Human:        PENDING
     internal const int TrieIndexBytes = (UnicodeAlgorithms.MaxCodePoint + 1) / 64 * 2;
 
     /// <summary>
     /// A trie table as its two-byte words, which <see cref="Trie(ReadOnlySpan{ushort}, int)"/> reads. A
     /// view: nothing is copied, and the tables' little-endian order is read as such on any host.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=4755D0
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=4755D0
+    // Hairs-Human:        PENDING
     internal static ReadOnlySpan<ushort> Words(ReadOnlySpan<byte> trie) => MemoryMarshal.Cast<byte, ushort>(trie);
 
     /// <summary>
     /// The value a trie gives <paramref name="codePoint"/>, which must be U+0000 to U+10FFFF: two reads,
     /// the block number and the value (<see cref="UnicodeTable.NormalizationTrie"/>'s layout).
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=2A4E58
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=2A4E58
+    // Hairs-Human:        PENDING
     internal static int Trie(ReadOnlySpan<ushort> trie, int codePoint) =>
         Word(trie, (TrieIndexBytes / 2) + ((Word(trie, codePoint >> 6) << 6) | (codePoint & 63)));
 
     /// <summary>A table of four-byte elements as its elements, which <see cref="Element"/> reads.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=E5D23F
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=E5D23F
+    // Hairs-Human:        PENDING
     internal static ReadOnlySpan<int> Elements(ReadOnlySpan<byte> table) => MemoryMarshal.Cast<byte, int>(table);
 
     /// <summary>A little-endian four-byte element of a table read as elements.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=864497
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=864497
+    // Hairs-Human:        PENDING
     internal static int Element(ReadOnlySpan<int> elements, int index) =>
         BitConverter.IsLittleEndian ? elements[index] : BinaryPrimitives.ReverseEndianness(elements[index]);
 
     /// <summary>A little-endian two-byte word of a table read as words.</summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=DDBF10
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=Medium; Resources=1; Fingerprint=DDBF10
+    // Hairs-Human:        PENDING
     internal static int Word(ReadOnlySpan<ushort> words, int index) =>
         BitConverter.IsLittleEndian ? words[index] : BinaryPrimitives.ReverseEndianness(words[index]);
 
@@ -206,9 +206,9 @@ internal static class TableReader
     /// A required trie, refused when the provider does not carry it or it is not well formed: a full block
     /// index, whole blocks, and every block number naming one of them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=High; Resources=2; Fingerprint=D22D05
-    // Broiler-Falsified-If: a trie whose index names a block it does not hold, or that is cut short, is accepted
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=High; Resources=2; Fingerprint=D22D05
+    // Hairs-Falsified-If: a trie whose index names a block it does not hold, or that is cut short, is accepted
+    // Hairs-Human:        PENDING
     internal static void RequireTrie(IUnicodeTables tables, UnicodeTable table)
     {
         var data = tables.Table(table);
@@ -233,9 +233,9 @@ internal static class TableReader
     /// A required record table, refused when it is missing, is not whole records, or has fewer records
     /// than the highest number <paramref name="trie"/> gives.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=High; Resources=2; Fingerprint=08747A
-    // Broiler-Falsified-If: a trie value naming a record past the record table's end is accepted
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=JSD-0074 SJL-D-6 (c) constant-time tables; IP=Low; Security=High; Resources=2; Fingerprint=08747A
+    // Hairs-Falsified-If: a trie value naming a record past the record table's end is accepted
+    // Hairs-Human:        PENDING
     internal static void RequireRecords(IUnicodeTables tables, UnicodeTable trie, UnicodeTable records, int recordSize)
     {
         Require(tables, records, recordSize);
@@ -253,14 +253,14 @@ internal static class TableReader
     }
 
     /// <summary>The <paramref name="position"/>th three-byte value of a layout table.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=94F38D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=94F38D
+    // Hairs-Human:        PENDING
     internal static int Layout(ReadOnlySpan<byte> layout, int position) => Int24(layout, position * 3);
 
     /// <summary>A required table, refused when the provider does not carry it.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=High; Resources=2; Fingerprint=B99053
-    // Broiler-Falsified-If: a provider lacking a table, or holding one that is not a whole number of records, is accepted
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=High; Resources=2; Fingerprint=B99053
+    // Hairs-Falsified-If: a provider lacking a table, or holding one that is not a whole number of records, is accepted
+    // Hairs-Human:        PENDING
     internal static void Require(IUnicodeTables tables, UnicodeTable table, int recordSize)
     {
         var data = tables.Table(table);
@@ -277,9 +277,9 @@ internal static class TableReader
     }
 
     /// <summary>The provider, refused when its version is not the one the algorithms are written for.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=High; Resources=2; Fingerprint=BBE7EE
-    // Broiler-Falsified-If: a provider whose version is not 17.0.0 is accepted
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=High; Resources=2; Fingerprint=BBE7EE
+    // Hairs-Falsified-If: a provider whose version is not 17.0.0 is accepted
+    // Hairs-Human:        PENDING
     internal static IUnicodeTables Checked(IUnicodeTables tables)
     {
         ArgumentNullException.ThrowIfNull(tables);
@@ -295,8 +295,8 @@ internal static class TableReader
     }
 
     /// <summary>Ordinal comparison of an ASCII table entry with a name's characters.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=B247B3
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=Unicode 17.0.0 table encoding via Broiler.VM JsUnicodeProperties; IP=Low; Security=Medium; Resources=1; Fingerprint=B247B3
+    // Hairs-Human:        PENDING
     private static int Compare(ReadOnlySpan<byte> entry, ReadOnlySpan<char> name)
     {
         var shared = Math.Min(entry.Length, name.Length);
@@ -314,14 +314,14 @@ internal static class TableReader
 }
 
 /// <summary>Reading UTF-16 as ECMA-262's <c>CodePointAt</c> does: a lone surrogate is a code point of its own.</summary>
-// Broiler-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=Low; Resources=1; Fingerprint=EF6D9F
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=Low; Resources=1; Fingerprint=EF6D9F
+// Hairs-Human:        PENDING
 internal static class Utf16Reader
 {
     /// <summary>The code point starting at <paramref name="start"/>, and its width in code units.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=High; Resources=2; Fingerprint=F879D7
-    // Broiler-Falsified-If: a lone surrogate is read as part of a pair, or the width returned passes the end of the text
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=High; Resources=2; Fingerprint=F879D7
+    // Hairs-Falsified-If: a lone surrogate is read as part of a pair, or the width returned passes the end of the text
+    // Hairs-Human:        PENDING
     internal static int Next(ReadOnlySpan<char> text, int start, out int width)
     {
         var first = text[start];
@@ -337,9 +337,9 @@ internal static class Utf16Reader
     }
 
     /// <summary>The code point ending just before <paramref name="end"/>, and its width in code units.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=High; Resources=2; Fingerprint=60CAE2
-    // Broiler-Falsified-If: a lone surrogate is read as part of a pair, or the width returned passes the start of the text
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=High; Resources=2; Fingerprint=60CAE2
+    // Hairs-Falsified-If: a lone surrogate is read as part of a pair, or the width returned passes the start of the text
+    // Hairs-Human:        PENDING
     internal static int Previous(ReadOnlySpan<char> text, int end, out int width)
     {
         var last = text[end - 1];
@@ -355,7 +355,7 @@ internal static class Utf16Reader
     }
 
     /// <summary>The number of UTF-16 code units <paramref name="codePoint"/> takes.</summary>
-    // Broiler-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=Medium; Resources=1; Fingerprint=5824E1
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=ECMA-262 6.1.4 code points via Broiler.VM JsRealm.String; IP=Low; Security=Medium; Resources=1; Fingerprint=5824E1
+    // Hairs-Human:        PENDING
     internal static int Width(int codePoint) => codePoint > 0xFFFF ? 2 : 1;
 }

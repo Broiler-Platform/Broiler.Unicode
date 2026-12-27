@@ -375,7 +375,7 @@ public class SharedRuleTests
 
     private static readonly JsonDocumentOptions Lenient = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
 
-    /// <summary>The directory the assurance tool runs over, <c>--root Broiler.Unicode/src</c>, which holds its configuration and artefacts.</summary>
+    /// <summary>The directory the assurance tool runs over, <c>--root src</c>, which holds its configuration and artefacts.</summary>
     private static string AssuranceRoot => Path.Combine(SharedTree.Root, "src");
 
     private static IEnumerable<string> LibraryProjectPaths =>
@@ -388,15 +388,15 @@ public class SharedRuleTests
             ["Unicode.Algorithms/Unicode.Algorithms.csproj", "Unicode.Generation/Unicode.Generation.csproj", "Unicode.Segmentation/Unicode.Segmentation.csproj"],
             LibraryProjectPaths);
 
-        using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(AssuranceRoot, "assurance.config.json")), Lenient);
+        using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(AssuranceRoot, "hairs.config.json")), Lenient);
         Assert.Empty(SharedRules.SL8(config, LibraryProjectPaths));
 
-        foreach (var artefact in (string[])["CODE-ASSURANCE.md", "HUMAN_REVIEW.md", "assurance.manifest.json"])
+        foreach (var artefact in (string[])["CODE-ASSURANCE.md", "HUMAN_REVIEW.md", "hairs.manifest.json"])
             Assert.True(File.Exists(Path.Combine(AssuranceRoot, artefact)), "src/" + artefact + " has not been generated");
 
         // Every source file of every library SL8 holds is in the manifest's files array, which is what
         // makes the record complete: a file the tool did not cover would be absent.
-        using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(AssuranceRoot, "assurance.manifest.json")));
+        using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(AssuranceRoot, "hairs.manifest.json")));
         var files = manifest.RootElement.GetProperty("files").EnumerateArray().Select(static f => f.GetProperty("file").GetString()).ToHashSet(StringComparer.Ordinal);
         foreach (var library in SharedTree.LibrariesHeldBy("SL8"))
         {
@@ -406,7 +406,7 @@ public class SharedRuleTests
 
         var workflow = File.ReadAllText(Path.Combine(SharedTree.Root, ".github", "workflows", "ci.yml"));
         Assert.Contains("assurance check", workflow, StringComparison.Ordinal);
-        Assert.Contains("--root Broiler.Unicode/src", workflow, StringComparison.Ordinal);
+        Assert.Contains("hairs -- assurance check --root src", workflow, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -414,11 +414,11 @@ public class SharedRuleTests
     {
         using var config = JsonDocument.Parse(Witness.Text("SL8-config-omits-a-library.json.witness"), Lenient);
         var violations = SharedRules.SL8(config, LibraryProjectPaths).ToList();
-        Assert.Contains("assurance.config.json does not cover Unicode.Generation/Unicode.Generation.csproj", violations);
-        Assert.Contains("assurance.config.json does not forbid preprocessor directives", violations);
-        Assert.Contains("assurance.config.json does not use the strict exemption predicate", violations);
-        Assert.Contains("assurance.config.json excludes 'Unicode.Algorithms/UnicodeNormalization.cs' without a reason", violations);
-        Assert.Contains("assurance.config.json excludes 'Unicode.Algorithms/UnicodeNormalization.cs', which can hide a unit of a library SL8 holds", violations);
+        Assert.Contains("hairs.config.json does not cover Unicode.Generation/Unicode.Generation.csproj", violations);
+        Assert.Contains("hairs.config.json does not forbid preprocessor directives", violations);
+        Assert.Contains("hairs.config.json does not use the strict exemption predicate", violations);
+        Assert.Contains("hairs.config.json excludes 'Unicode.Algorithms/UnicodeNormalization.cs' without a reason", violations);
+        Assert.Contains("hairs.config.json excludes 'Unicode.Algorithms/UnicodeNormalization.cs', which can hide a unit of a library SL8 holds", violations);
 
         // The configuration's one exclusion, the generated tables of a library SL8 does not hold, with its
         // reason, is accepted.

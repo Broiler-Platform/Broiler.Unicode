@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Broiler Code Assurance
-// ----------------------
+// HAIRS Code Assurance
+// --------------------
 // Relevant units:   49
 // Annotated:        49/49
 // Exempt:           23
@@ -20,8 +20,8 @@ using System;
 namespace Broiler.Unicode.Algorithms;
 
 /// <summary>The four Unicode normalization forms (UAX #15, section 1.2).</summary>
-// Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=44AD15
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=44AD15
+// Hairs-Human:        PENDING
 public enum NormalForm
 {
     /// <summary>NFC: canonical decomposition, then canonical composition.</summary>
@@ -38,8 +38,8 @@ public enum NormalForm
 }
 
 /// <summary>A normalization quick-check value, <c>NFC_QC</c> or <c>NFKC_QC</c> (UAX #15, section 9).</summary>
-// Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=89AED9
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=89AED9
+// Hairs-Human:        PENDING
 public enum NormalizationQuickCheck
 {
     /// <summary>The code point can stand in the normalized form wherever it occurs.</summary>
@@ -82,45 +82,45 @@ public enum NormalizationQuickCheck
 /// (convention 14), which Broiler.VM's rule N23 refuses as the platform's.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=8F642B
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=8F642B
+// Hairs-Human:        PENDING
 public sealed class UnicodeNormalization
 {
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=DB3C88
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=DB3C88
+    // Hairs-Human:        PENDING
     private const int HangulSyllableBase = 0xAC00;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=AE3AB8
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=AE3AB8
+    // Hairs-Human:        PENDING
     private const int HangulLeadingBase = 0x1100;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=AE6447
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=AE6447
+    // Hairs-Human:        PENDING
     private const int HangulVowelBase = 0x1161;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=9AB0F3
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=9AB0F3
+    // Hairs-Human:        PENDING
     private const int HangulTrailingBase = 0x11A7;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=1E175F
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=1E175F
+    // Hairs-Human:        PENDING
     private const int HangulLeadingCount = 19;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=97F5FE
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=97F5FE
+    // Hairs-Human:        PENDING
     private const int HangulVowelCount = 21;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=481DBD
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=481DBD
+    // Hairs-Human:        PENDING
     private const int HangulTrailingCount = 28;
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=9C7B2B
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=9C7B2B
+    // Hairs-Human:        PENDING
     private const int HangulSyllableCount = HangulLeadingCount * HangulVowelCount * HangulTrailingCount;
 
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Low; Resources=0; Fingerprint=79C10D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Low; Resources=0; Fingerprint=79C10D
+    // Hairs-Human:        PENDING
     private const int StackLimit = 256;
 
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Low; Resources=0; Fingerprint=26E94D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Low; Resources=0; Fingerprint=26E94D
+    // Hairs-Human:        PENDING
     private const int CodePointMask = 0xFFFFFF;
 
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=D10118
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=0; Fingerprint=D10118
+    // Hairs-Human:        PENDING
     internal const int RecordSize = 13;
 
     private readonly IUnicodeTables tables;
@@ -137,8 +137,8 @@ public sealed class UnicodeNormalization
     /// Every per-code-point answer is one trie lookup and one record read; the binary-searched tables of
     /// 0.1.0-preview.4 are no longer read.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=096E39
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=096E39
+    // Hairs-Human:        PENDING
     public UnicodeNormalization(IUnicodeTables tables)
     {
         this.tables = TableReader.Checked(tables);
@@ -164,8 +164,8 @@ public sealed class UnicodeNormalization
 
     /// <summary>The Canonical_Combining_Class of <paramref name="codePoint"/> (<c>UnicodeData.txt</c>); 0 for a starter.</summary>
     /// <param name="codePoint">A code point.</param>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=240149
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=240149
+    // Hairs-Human:        PENDING
     public int CombiningClass(int codePoint) =>
         (uint)codePoint > UnicodeAlgorithms.MaxCodePoint ? 0 : new FormTables(this, compatibility: false).CombiningClass(codePoint);
 
@@ -175,8 +175,8 @@ public sealed class UnicodeNormalization
     /// </summary>
     /// <param name="codePoint">A code point.</param>
     /// <param name="compatibility">Whether to answer <c>NFKC_QC</c>.</param>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=BFB6A4
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=BFB6A4
+    // Hairs-Human:        PENDING
     public NormalizationQuickCheck QuickCheck(int codePoint, bool compatibility) =>
         (uint)codePoint > UnicodeAlgorithms.MaxCodePoint ? NormalizationQuickCheck.Yes : new FormTables(this, compatibility).QuickCheck(codePoint);
 
@@ -195,9 +195,9 @@ public sealed class UnicodeNormalization
     /// The work starts at the first code point the quick check does not pass: the text before the
     /// segment holding it is in the form already and is copied as it is.
     /// </remarks>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=High; Resources=5; Fingerprint=B2DDFE
-    // Broiler-Falsified-If: a result longer than maxLength is answered as Success, or a charge differs from Broiler.VM row N7
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=High; Resources=5; Fingerprint=B2DDFE
+    // Hairs-Falsified-If: a result longer than maxLength is answered as Success, or a charge differs from Broiler.VM row N7
+    // Hairs-Human:        PENDING
     public UnicodeStatus Transform(string text, NormalForm form, int maxLength, UnicodeWorkCharge? charge, out string? result)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -276,19 +276,19 @@ public sealed class UnicodeNormalization
     /// is one: a canonical pair not excluded by Full_Composition_Exclusion, or a Hangul leading consonant
     /// and vowel, or a two-jamo syllable and a trailing consonant. Blocking is the caller's.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=3D3F77
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=3D3F77
+    // Hairs-Human:        PENDING
     internal bool TryCompose(int first, int second, out int composite) =>
         new FormTables(this, compatibility: false).TryCompose(first, second, out composite);
 
     /// <summary>The combining classes, for a caller that reads many: the tables fetched once.</summary>
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=89D7D1
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=89D7D1
+    // Hairs-Human:        PENDING
     internal CombiningClasses Classes() =>
         new(TableReader.Words(tables.Table(UnicodeTable.NormalizationTrie)), tables.Table(UnicodeTable.NormalizationRecords));
 
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=100C46
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=100C46
+    // Hairs-Human:        PENDING
     private static void Charge(UnicodeWorkCharge? charge, long units) =>
         charge?.Invoke(units <= 0 ? 1UL : (ulong)units);
 
@@ -296,8 +296,8 @@ public sealed class UnicodeNormalization
     /// Adds one code point's full decomposition to the code points and code units counted, from its
     /// record: a Hangul syllable's is two or three jamo, and one without a decomposition is itself.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=78490E
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=78490E
+    // Hairs-Human:        PENDING
     private static void Count(int codePoint, int width, int record, in FormTables lookup, ref long points, ref long units)
     {
         var syllable = codePoint - HangulSyllableBase;
@@ -330,8 +330,8 @@ public sealed class UnicodeNormalization
     /// breaks it when it is out of canonical order, when it decomposes (the decomposed forms), or when
     /// its quick-check value is not Yes (the composed forms).
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=7EF82C
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=7EF82C
+    // Hairs-Human:        PENDING
     private static int FirstOutOfForm(string text, int from, bool compose, in FormTables lookup)
     {
         var lastClass = 0;
@@ -368,8 +368,8 @@ public sealed class UnicodeNormalization
     /// segments before it are in the form already, so they are their own normalization. ASCII starts a
     /// segment, so the walk back is as long as the run of non-ASCII code points before the position.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Medium; Resources=1; Fingerprint=A0F7ED
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 section 9 quick check; IP=Low; Security=Medium; Resources=1; Fingerprint=A0F7ED
+    // Hairs-Human:        PENDING
     private static int SegmentStart(string text, int outOfForm, bool compose, in FormTables lookup)
     {
         for (var at = outOfForm; ;)
@@ -393,8 +393,8 @@ public sealed class UnicodeNormalization
     /// first code point's, is Yes). ASCII and Hangul syllables always may. A boundary placed only where
     /// both hold is safe; one missed makes a segment longer.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=2A09A6
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=2A09A6
+    // Hairs-Human:        PENDING
     private static bool StartsSegment(int codePoint, int record, bool compose, in FormTables lookup)
     {
         if (codePoint < 0x80 || IsHangulSyllable(codePoint))
@@ -409,8 +409,8 @@ public sealed class UnicodeNormalization
             (!compose || (lookup.IsQuickCheckYesAt(record) && (!decomposes || lookup.IsFirstQuickCheckYesAt(record))));
     }
 
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=A56E47
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=A56E47
+    // Hairs-Human:        PENDING
     private static bool IsHangulSyllable(int codePoint) => (uint)(codePoint - HangulSyllableBase) < HangulSyllableCount;
 
     /// <summary>
@@ -420,9 +420,9 @@ public sealed class UnicodeNormalization
     /// them. Its decomposition's elements carry their combining classes above the code point's 24 bits,
     /// and the buffer keeps them there through the ordering and the composition.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=High; Resources=5; Fingerprint=FAFFDA
-    // Broiler-Falsified-If: a buffer grows past the longest segment times the longest decomposition, or a refused result is returned
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=High; Resources=5; Fingerprint=FAFFDA
+    // Hairs-Falsified-If: a buffer grows past the longest segment times the longest decomposition, or a refused result is returned
+    // Hairs-Human:        PENDING
     private static UnicodeStatus Produce(
         string text, int start, ReadOnlySpan<int> records, bool compose, in FormTables lookup, int capacity, int maxLength, out string? result)
     {
@@ -544,8 +544,8 @@ public sealed class UnicodeNormalization
     /// The canonical ordering algorithm over code points that carry their combining class in their top
     /// byte: each run of non-starters is sorted by combining class, stably.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=D9013D
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=D9013D
+    // Hairs-Human:        PENDING
     private static void OrderCanonically(Span<int> buffer)
     {
         for (var start = 0; start < buffer.Length;)
@@ -588,8 +588,8 @@ public sealed class UnicodeNormalization
     /// One run of non-starters sorted by combining class, stably: by insertion when it is short, and
     /// otherwise by a counting sort, so a long run is linear work rather than an exchange sort's quadratic.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=0FFBF2
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=0FFBF2
+    // Hairs-Human:        PENDING
     private static void SortRun(Span<int> run)
     {
         // A short run, the common case, is sorted in place by insertion, which is stable too.
@@ -640,8 +640,8 @@ public sealed class UnicodeNormalization
     /// carry their combining class, in place; answers the composed length. A code point is blocked from
     /// the last starter when something kept between them is a starter or has a class at least its own.
     /// </summary>
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=2E91DD
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=2E91DD
+    // Hairs-Human:        PENDING
     private static int ComposeCanonically(Span<int> buffer, in FormTables lookup)
     {
         var starter = -1;
@@ -684,8 +684,8 @@ public sealed class UnicodeNormalization
     /// trie lookup to its record, whose bytes hold its class, quick checks, decompositions and
     /// compositions; a decomposition's elements carry their own classes.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=13C69A
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=13C69A
+    // Hairs-Human:        PENDING
     private readonly ref struct FormTables
     {
         private readonly ReadOnlySpan<ushort> trie;
@@ -698,8 +698,8 @@ public sealed class UnicodeNormalization
 
         private readonly bool compatibility;
 
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=741992
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=741992
+        // Hairs-Human:        PENDING
         internal FormTables(UnicodeNormalization owner, bool compatibility)
         {
             var tables = owner.tables;
@@ -712,46 +712,46 @@ public sealed class UnicodeNormalization
         }
 
         /// <summary>The offset of <paramref name="codePoint"/>'s record; 0, the all-zero record, for most.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=410F6F
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=410F6F
+        // Hairs-Human:        PENDING
         internal int Record(int codePoint) => TableReader.Trie(trie, codePoint) * RecordSize;
 
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E48D4D
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E48D4D
+        // Hairs-Human:        PENDING
         internal int CombiningClass(int codePoint) => records[Record(codePoint)];
 
         /// <summary>The combining class a record holds.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=02B0FB
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=02B0FB
+        // Hairs-Human:        PENDING
         internal int ClassAt(int record) => records[record];
 
         /// <summary>Whether a record's quick check in this form is Yes.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=8C09C3
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=8C09C3
+        // Hairs-Human:        PENDING
         internal bool IsQuickCheckYesAt(int record) => QuickCheckBits(record) == 0;
 
         /// <summary>Whether the first code point of a record's decomposition in this form has the quick check Yes.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=A93F9E
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=A93F9E
+        // Hairs-Human:        PENDING
         internal bool IsFirstQuickCheckYesAt(int record) => (records[record + 1] & (compatibility ? 0x20 : 0x10)) != 0;
 
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=6A300E
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=6A300E
+        // Hairs-Human:        PENDING
         internal NormalizationQuickCheck QuickCheck(int codePoint) => (NormalizationQuickCheck)QuickCheckBits(Record(codePoint));
 
         /// <summary>The length in code points of a record's full decomposition in this form; 0 when it has none.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=050764
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=050764
+        // Hairs-Human:        PENDING
         internal int DecompositionLength(int record) => records[Decomposition(record) + 2];
 
         /// <summary>The length in UTF-16 code units of a record's full decomposition in this form.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E56A41
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E56A41
+        // Hairs-Human:        PENDING
         internal int DecompositionUnits(int record) => records[Decomposition(record) + 3];
 
         /// <summary>Element <paramref name="position"/> of a record's decomposition in this form: the code point with its class in the top byte.</summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E8BD26
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=E8BD26
+        // Hairs-Human:        PENDING
         internal int Element(int record, int position) =>
             TableReader.Element(elements, TableReader.UInt16(records, Decomposition(record)) + position);
 
@@ -759,8 +759,8 @@ public sealed class UnicodeNormalization
         /// The primary composite of <paramref name="first"/> followed by <paramref name="second"/>: the
         /// Hangul arithmetic, or a scan of the first code point's own list of compositions.
         /// </summary>
-        // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=F2111E
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=F2111E
+        // Hairs-Human:        PENDING
         internal bool TryCompose(int first, int second, out int composite)
         {
             var leading = first - HangulLeadingBase;
@@ -803,35 +803,35 @@ public sealed class UnicodeNormalization
         /// Where in a record the decomposition this form reads starts: the compatibility one's fields when
         /// the form is a compatibility form and the record has one, and otherwise the canonical one's.
         /// </summary>
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=1614A3
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=1614A3
+        // Hairs-Human:        PENDING
         private int Decomposition(int record) => compatibility && records[record + 8] != 0 ? record + 6 : record + 2;
 
-        // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=9F4887
-        // Broiler-Human:        PENDING
+        // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=9F4887
+        // Hairs-Human:        PENDING
         private int QuickCheckBits(int record) => (records[record + 1] >> (compatibility ? 2 : 0)) & 3;
     }
 }
 
 /// <summary>The Canonical_Combining_Class of code points U+0000 to U+10FFFF, read from tables fetched once.</summary>
-// Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=DFFC87
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=DFFC87
+// Hairs-Human:        PENDING
 internal readonly ref struct CombiningClasses
 {
     private readonly ReadOnlySpan<ushort> trie;
 
     private readonly ReadOnlySpan<byte> records;
 
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=559462
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=559462
+    // Hairs-Human:        PENDING
     internal CombiningClasses(ReadOnlySpan<ushort> trie, ReadOnlySpan<byte> records)
     {
         this.trie = trie;
         this.records = records;
     }
 
-    // Broiler-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=1787FA
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=1787FA
+    // Hairs-Human:        PENDING
     internal int Of(int codePoint) => records[TableReader.Trie(trie, codePoint) * UnicodeNormalization.RecordSize];
 }
 
@@ -839,8 +839,8 @@ internal readonly ref struct CombiningClasses
 /// The code points of one mapping, read from a pool of three-byte code points or computed for a Hangul
 /// syllable. A view: it allocates nothing.
 /// </summary>
-// Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=B9D679
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Low; Resources=1; Fingerprint=B9D679
+// Hairs-Human:        PENDING
 internal readonly ref struct CodePoints
 {
     private readonly ReadOnlySpan<byte> pool;
@@ -851,8 +851,8 @@ internal readonly ref struct CodePoints
 
     private readonly int third;
 
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=3FB556
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=3FB556
+    // Hairs-Human:        PENDING
     internal CodePoints(ReadOnlySpan<byte> pool)
     {
         this.pool = pool;
@@ -869,8 +869,8 @@ internal readonly ref struct CodePoints
 
     internal int Length { get; }
 
-    // Broiler-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=6E3970
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=Ported; Spec=UAX #15 via Broiler.VM JsRealm.String and JsUnicodeNormalization; IP=Low; Security=Medium; Resources=1; Fingerprint=6E3970
+    // Hairs-Human:        PENDING
     internal int this[int index]
     {
         get

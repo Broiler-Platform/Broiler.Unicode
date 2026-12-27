@@ -13,8 +13,9 @@
 // Broiler.Unicode.Generation's output, which this component covers, and a header the assurance generator
 // wrote into it would be a byte the generator does not write.
 //
-// regenerateCommand assumes the layout CI reproduces: Broiler.Code and Broiler.Unicode checked out side by
-// side.
+// The assurance tool is Hairs.Cli, pinned in .config/dotnet-tools.json and restored from nuget.org;
+// regenerateCommand runs it from the repository's root. (Changed 2026-12-27, as Broiler.JS and Broiler.RegEx did in
+// November, since Broiler.Code no longer has its review CLI. This file was assurance.config.json.)
 {
   "schema": 1,
   "component": "Broiler.Unicode shared libraries",
@@ -37,5 +38,10 @@
     ],
     "license": "Apache-2.0"
   },
-  "regenerateCommand": "dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assurance generate --root Broiler.Unicode/src"
+  "artefacts": {
+    "report": "CODE-ASSURANCE.md",
+    "humanReview": "HUMAN_REVIEW.md",
+    "manifest": "hairs.manifest.json"
+  },
+  "regenerateCommand": "dotnet tool run hairs -- assurance generate --root src"
 }

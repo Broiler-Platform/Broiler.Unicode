@@ -301,7 +301,7 @@ src/
   Unicode.Segmentation/                     # UAX #29 boundaries (net10.0)
   Unicode.Tables/                           # the generated tables and a provider (net10.0)
   Unicode.Generation/                       # the pin's checks and the table generator (net10.0)
-  assurance.config.json                     # the assurance gate over the four projects above
+  hairs.config.json                         # the assurance gate over the four projects above
 tests/
   UnicodeEmoji.StringProperties.Tests/      # golden + data-driven xUnit tests
   Unicode.Algorithms.Tests/                 # Unicode's test files, ECMA-262's tables, the contract, SL7

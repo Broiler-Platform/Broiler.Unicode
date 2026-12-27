@@ -26,8 +26,8 @@ tests/Unicode.Architecture.Tests/witnesses/SL10-crlf-line-endings.cs.witness -te
 probes/** text eol=lf
 scripts/** text eol=lf
 docs/** text eol=lf
-src/assurance.config.json text eol=lf
-src/assurance.manifest.json text eol=lf
+src/hairs.config.json text eol=lf
+src/hairs.manifest.json text eol=lf
 src/CODE-ASSURANCE.md text eol=lf
 src/HUMAN_REVIEW.md text eol=lf
 CHANGELOG.md text eol=lf
