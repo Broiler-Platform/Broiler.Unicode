@@ -326,3 +326,9 @@ Broiler.Unicode source code is licensed under the
 [Unicode Terms of Use](https://www.unicode.org/terms_of_use.html); see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Apache license provides the
 software on an “AS IS” basis without warranties or conditions.
+
+## Maintenance and security
+
+How this library is released, how a defect is routed and how its data version moves is in the shared libraries'
+[maintenance guide](https://github.com/Broiler-Platform/Broiler.JS/blob/main/Broiler.ECMAScript/docs/maintenance.md). Vulnerabilities are reported privately, as
+[SECURITY.md](SECURITY.md) says.

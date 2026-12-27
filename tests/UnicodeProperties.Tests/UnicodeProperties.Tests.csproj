@@ -6,7 +6,8 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
-    <NoWarn>$(NoWarn);CS1591;xUnit1069;xUnit1051</NoWarn>
+    <!-- CS0618: these tests hold the obsolete lookups to their answers until they are removed. -->
+    <NoWarn>$(NoWarn);CS1591;xUnit1069;xUnit1051;CS0618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

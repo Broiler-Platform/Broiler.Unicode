@@ -11,6 +11,9 @@ It follows the shape of Broiler.JS's earlier reference-arm scripts (`scripts/con
 `generate_text_population.py`, `generate_date_population.py`, `textref.py`, `classify_text_arms.py`,
 `classify_date_arms.py`), and reuses their SplitMix64 and their reading of a draw.
 
+**The arms retired on 2026-12-27**, at milestone SJL-16. The C# comparison and its copies of both engines were `tests/Unicode.ReferenceArms/`,
+in git at `9d07c847`. What is left here holds no copy of an engine: the arbiter is still the reference of the shared conformance corpus.
+
 ## Files
 
 | File | Committed | What it is |

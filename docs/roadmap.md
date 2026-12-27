@@ -134,7 +134,7 @@ Broiler.VM's to measure at SJL-7.4, under its rules, with this record's figure a
 
 | # | State | Where it is shown |
 |---|---|---|
-| U1 | **Met.** `UnicodeProperties.TryResolve` is the exact lookup. The loose lookups of `Broiler.Unicode.Properties` stay for their consumers and carry the warning. | Tests A5 and C1 |
+| U1 | **Met.** `UnicodeProperties.TryResolve` is the exact lookup. The loose lookups of `Broiler.Unicode.Properties` stay for their consumers and carry the warning. *(2026-12-27: no engine uses them any more, and they are marked obsolete.)* | Tests A5 and C1 |
 | U2 | **Met.** The new lookups answer `CodePointSet`, a view over constant data. The old package's four lookups return a copy on every call: an observable change, in the [changelog](../CHANGELOG.md). | Tests C2 and `RangeLookupTests` |
 | U3 | **Met.** `GeneralCategoryOf`, `IdStart`, `IdContinue`, `SpaceSeparator`, `WhiteSpace`, `SoftDotted` and the lexical classes, each compared range for range with the UCD files. | Test A6 |
 | U4 | **Met.** The pin is [`data/unicode/pins/unicode.pin`](../data/unicode/pins/unicode.pin), equal to Broiler.VM's by file name, length and hash. The generator reads nothing it has not verified, and every table regenerates byte for byte. | The regeneration tests; bundle part B |
@@ -145,7 +145,7 @@ Broiler.VM's to measure at SJL-7.4, under its rules, with this record's figure a
 | U9 | **Met, in the code package rather than the emoji package.** The ECMAScript name map for the `v`-flag properties of strings is `UnicodeStringProperties`. Its sequences are read into the caller's span by a cursor that allocates nothing. JSD-0074's decision 1 put the properties of strings in the code package, which the engines consume; the emoji package keeps its own trie for its consumers. | Test A5; C2 |
 | U10 | **Met here; CI's first run is the remaining evidence.** The repository now has: the tests above; the conventions in their owner's copy; SL1 to SL10 in `tests/Unicode.Architecture.Tests`, each with a witness; `IsAotCompatible` and `IsTrimmable` on the consumed packages; the probe and the assurance gate as CI jobs. The identifier series is U1 to U10. | Bundle parts C and D; [`ci.yml`](../.github/workflows/ci.yml) |
 
-**The reference arms.** Arms V and J compare the library with both engines' implementations before their
+**The reference arms.** *(Retired 2026-12-27, at SJL-16; they are in git at `9d07c847`.)* Arms V and J compare the library with both engines' implementations before their
 cut-overs, under [`reference-arms.md`](evidence/sjl-7-001/reference-arms.md).
 - **The comparison is met at `3f7dbce`**, under the rule as revised after its first run had been seen
   ([`reference-arms-revised-2026-10-16-after-first-run.md`](evidence/sjl-7-001/reference-arms-revised-2026-10-16-after-first-run.md)),

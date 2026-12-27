@@ -18,6 +18,19 @@ While the stream is a preview it keeps its `0.1.0` prefix, and the preview numbe
 Each entry has the headings **Added**, **Changed**, **Observable changes** and **Data**, and says "none"
 under a heading with nothing to report.
 
+## Unreleased
+
+### Changed
+
+- **`Broiler.Unicode.Properties`: the four lookups of `UnicodeProperties` are obsolete**: `GetBinaryProperty`, `GetScript`,
+  `GetScriptExtensions` and `GetGeneralCategory`. They match names loosely, which ECMA-262 forbids. A caller gets the warning
+  CS0618, which names the replacement: `UnicodeProperties.TryResolve` of `Broiler.Unicode.Algorithms`. Their answers do not
+  change, and no release that removes them is planned.
+
+### Added, Observable changes, Data
+
+None.
+
 ## 0.1.0-preview.5, 2026-10-17
 
 *(Published to nuget.org by the Publish workflow, [run 39028782865](https://github.com/Broiler-Platform/Broiler.Unicode/actions/runs/39028782865), from `b802014`. The heading read "Unreleased" until then, and this line "To be packed as the next preview the publish workflow selects, which after `0.1.0-preview.4` is
