@@ -45,7 +45,7 @@ Filed 2026-10-16, at work package SJL-7.2.
     `QuickCheckIndex`, `UpperIndex`, `LowerIndex`, `CasedRanges`, `CaseIgnorableRanges` and
     `SoftDottedRanges` are still generated, with their numbers, but no type reads them any more. An
     engine may stop embedding them.
-- **Consumers:** recorded here at the cut-overs. Broiler.VM's is SJL-7.4 and Broiler.JS's is SJL-7.5. The
+- **Consumers:** Broiler.VM's JavaScript profile (SJL-7.4) and Broiler.JS (SJL-7.5), both since 2026-10-16. The
   correspondence `docs/evidence/sjl-7-001/correspondence.md` in Broiler.VM lists the members each
   replaces.
 - **Vectors:** Unicode's own test files at the pin, run by this repository's tests and its Native AOT

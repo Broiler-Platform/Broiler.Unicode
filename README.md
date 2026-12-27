@@ -78,8 +78,8 @@ The rules that decide them, SL1 to SL10, run in
 [`tests/Unicode.Architecture.Tests`](tests/Unicode.Architecture.Tests/rules.register.json). The
 Native AOT probe, [`probes/Unicode.Probe`](probes/Unicode.Probe), runs Unicode's own test files in CI.
 
-**Consumers.** None yet. Broiler.VM's and Broiler.JS's cut-overs are milestone SJL-7's work
-packages SJL-7.4 and SJL-7.5.
+**Consumers.** Broiler.VM's JavaScript profile and Broiler.JS, since milestone SJL-7's cut-overs (SJL-7.4 and SJL-7.5,
+2026-10-16), and `Broiler.Regex`, since SJL-11. Each engine hands in tables of its own; `Broiler.Regex` passes its caller's on. *(Revised 2026-12-27; it read "None yet.")*
 
 **Target framework:** `net10.0`. **Dependencies:** none. **Changes:** [`CHANGELOG.md`](CHANGELOG.md).
 
